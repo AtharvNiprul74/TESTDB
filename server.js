@@ -11,15 +11,17 @@ mongoose
     .catch((err) => console.log("MongoDB Connection Failed:", err.message));
 
 // GET all movies
-app.get("/", async (req, res) => {
+
+app.get("/api/movies", async (req, res) => {
     try {
-        const movies = await mongoose.connection
+        const movies = await mongoose.connection.db
             .collection("movies")
             .find({})
             .limit(100)
             .toArray();
 
         res.status(200).json(movies);
+
     } catch (error) {
         res.status(500).json({ message: error.message });
     }
